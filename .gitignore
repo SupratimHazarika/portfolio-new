@@ -1,0 +1,12 @@
+node_modules
+.next
+.env*
+!.env.example
+*.tsbuildinfo
+.DS_Store
+
+# Local working material, not part of the site
+/reference_images
+/source
+/assets
+/content.md

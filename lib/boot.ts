@@ -1,0 +1,4 @@
+export const STORAGE_KEY = 'sh-portfolio-v1';
+
+/** Runs before paint so saved themes don't flash. Kept in sync with load() and readableOn(). */
+export const bootScript = `(function(){try{var r=document.documentElement,s=JSON.parse(localStorage.getItem('${STORAGE_KEY}')||'null')||{};r.dataset.theme=s.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(Array.isArray(s.palette)&&s.palette.length===5&&s.palette.every(function(c){return /^#[0-9a-f]{6}$/i.test(c)}))s.palette.forEach(function(c,i){var n=parseInt(c.slice(1),16),f=function(v){v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)},l=.2126*f(n>>16)+.7152*f(n>>8&255)+.0722*f(n&255);r.style.setProperty('--c'+(i+1),c);r.style.setProperty('--on'+(i+1),1.05/(l+.05)>(l+.05)/.05?'#ffffff':'#0b0a0a')})}catch(e){}})()`;
